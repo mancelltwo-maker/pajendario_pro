@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#020617">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Pajendario">
+    <title>Pajendario</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <div class="header-top">
+                <div>
+                    <h1>Pajendario</h1>
+                    <div class="streak-badge" id="headerStreak">🔥 0</div>
+                </div>
+                <button class="install-btn" id="installBtn" hidden>⬇ Instalar</button>
+            </div>
+        </header>
+
+        <main>
+            <section class="screen active" id="homeView">
+                <div class="card">
+                    <h2>Contador de hoy</h2>
+                    <div class="counter-box">
+                        <div class="display" id="countValue">0</div>
+                        <div class="buttons-row">
+                            <button class="btn minus" id="decrease" aria-label="Disminuir">−</button>
+                            <button class="btn plus" id="increase" aria-label="Aumentar">+</button>
+                        </div>
+                    </div>
+                    <div class="status" id="statusText">Empieza hoy y mantén tu racha.</div>
+                    <div class="stats">
+                        <div class="stat">
+                            <strong id="currentStreak">0</strong>
+                            <span>Racha actual</span>
+                        </div>
+                        <div class="stat">
+                            <strong id="bestStreak">0</strong>
+                            <span>Mejor racha</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="screen" id="calendarView">
+                <div class="card">
+                    <h2 id="monthTitle">Calendario</h2>
+                    <div class="calendar-grid" id="calendarGrid"></div>
+                    <div class="legend">
+                        <span><i style="background:#ecfdf3"></i> Día activo</span>
+                        <span><i style="background:#fef2f2"></i> Día perdido</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <nav class="tabbar">
+            <button class="tab active" data-view="homeView">🏠<span>Home</span></button>
+            <button class="tab" data-view="calendarView">📅<span>Calendario</span></button>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
